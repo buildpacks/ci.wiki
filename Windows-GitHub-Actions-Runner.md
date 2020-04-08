@@ -1,16 +1,21 @@
+> WIP: This document is work-in-progress
+
 ## Host information:
 
 - **Provider**: [packet.net](http://packet.net)
 - **Access**: See `cncf-gh-runner-windows` note in [LastPass](http://lastpass.com/)
-- **OS version**: Windows 2016
+- **OS version**: Windows 2019
 
 ## Installation
 
+### Prerequisites
+
+- [chocolatey](https://chocolatey.org/install)
+- Make: `choco install make`
+<!-- - `choco install docker-desktop` -->
+
 ### Docker
 - Follow [instructions](https://docs.docker.com/toolbox/toolbox_install_windows/) to install [DockerToolbox-19.03.1.exe](https://github.com/docker/toolbox/releases/tag/v19.03.1)
-
-### Make
-- Using [chocolatey](https://chocolatey.org/install) install Make: `choco install make`
 
 ### GitHub Runner
 
@@ -44,6 +49,7 @@
        - Leave other options as their default
 
 
+<!--
 ## Additional Configuration
 
 ### Enable symbolic link creation
@@ -54,3 +60,4 @@ To enable symbolic link creation within the runner, you must grant that permissi
 - Go to `Security Settings` -> `Local Policies` -> `User Rights Assignments` -> `Create symbolic links`
 - Click `Add User or Group`, type `NETWORK SERVICE`, click `OK`
 - Restart the service
+-->
