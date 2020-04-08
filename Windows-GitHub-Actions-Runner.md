@@ -53,3 +53,4 @@ To enable symbolic link creation within the runner, you must grant that permissi
 - Open `Local Security Policy`
 - Go to `Security Settings` -> `Local Policies` -> `User Rights Assignments` -> `Create symbolic links`
 - Click `Add User or Group`, type `NETWORK SERVICE`, click `OK`
+- Restart the service
