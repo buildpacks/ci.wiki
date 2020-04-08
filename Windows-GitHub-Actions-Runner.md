@@ -17,7 +17,7 @@
 > IMPORTANT:
 > - As of 04/08/2020, using the installer to install it as a service fails. Answer `no` when asked and follow the instructions below to manually run it as a service.
 > - Each runner is specific to only one git repository. To reuse the same VM, you must run a service per repo.
->     - Convention is to install each runner in a directory named after the repo. eg. `~\actions-runner\pack\`
+>     - Convention is to install each runner in a directory named after the repo. eg. `~\actions-runners\pack\`
 
 
 - Install via `PowerShell`:
