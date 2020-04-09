@@ -4,7 +4,7 @@
 
 - **Provider**: [packet.net](http://packet.net)
 - **Access**: See `cncf-gh-runner-windows` note in [LastPass](http://lastpass.com/)
-- **OS version**: Windows 2019
+- **OS version**: Windows 2016
 
 ## Installation
 
