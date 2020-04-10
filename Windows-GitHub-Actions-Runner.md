@@ -4,7 +4,7 @@
 
 - **Provider**: [packet.net](http://packet.net)
 - **Access**: See `cncf-gh-runner-windows` note in [LastPass](http://lastpass.com/)
-- **OS version**: Windows 2016
+- **OS version**: Windows 2019
 
 ## Installation
 
@@ -21,7 +21,8 @@
     - `Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart`\
         _NOTE: This will restart the machine._
 - Enable C: drive sharing for volume mounting:
-    - `Docker Desktop` -> Right click **Settings** -> **Shared Drives** -> Check **C** (enter password if required and apply)
+    - On Windows 2016, `Docker Desktop` -> Right click **Settings** -> **Shared Drives** -> Check **C**
+    - On Windows 2019, `Docker Desktop` -> Right click **Settings** -> **Resources** -> **File Sharing** -> Check **C**
 
 ### Other dependencies
 
