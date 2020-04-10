@@ -11,11 +11,15 @@
 ### Prerequisites
 
 - [chocolatey](https://chocolatey.org/install)
-- Make: `choco install make`
-<!-- - `choco install docker-desktop` -->
+- Make
+    - `choco install make`
 
 ### Docker
-- Follow [instructions](https://docs.docker.com/toolbox/toolbox_install_windows/) to install [DockerToolbox-19.03.1.exe](https://github.com/docker/toolbox/releases/tag/v19.03.1)
+
+- Install
+    - `choco install docker-desktop --version=2.0.0.3`
+- Enable C: drive sharing for volume mounting:
+    - `Docker Desktop` -> Right click **Settings** -> **Shared Drives** -> Check **C** (enter password if required and apply)
 
 ### GitHub Runner
 
