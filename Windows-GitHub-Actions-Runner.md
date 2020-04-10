@@ -30,6 +30,9 @@
     - Disable automatic CRLF: `git config --global core.autocrlf false`
 - Make
     - Install: `choco install make`
+- Cygwin
+    - Install: `choco install cygwin`
+    - Add to path: `[Environment]::SetEnvironmentVariable("PATH", "$ENV:PATH;C:\tools\cygwin\bin", "USER")`
 
 ### GitHub Runner
 
