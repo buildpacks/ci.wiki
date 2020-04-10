@@ -25,10 +25,11 @@
 
 ### Other dependencies
 
-- Make
-    - `choco install make`
 - Git
-    - `choco install git`
+    - Install: `choco install git`
+    - Disable automatic CRLF: `git config --global core.autocrlf false`
+- Make
+    - Install: `choco install make`
 
 ### GitHub Runner
 
