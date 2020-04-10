@@ -27,6 +27,8 @@
 
 - Make
     - `choco install make`
+- Git
+    - `choco install git`
 
 ### GitHub Runner
 
