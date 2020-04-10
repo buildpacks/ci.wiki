@@ -57,18 +57,5 @@
     - Run **configure** step in `PowerShell`
        - Set `name` to the hostname of the worker
        - Set Y when asked to run as Service
+           - When asked what user to run the service as, open another terminal and type `whoami`, that's the value you want to use
        - Leave other options as their default
-
-
-<!--
-## Additional Configuration
-
-### Enable symbolic link creation
-
-To enable symbolic link creation within the runner, you must grant that permission to `NETWORK SERVICE`.
-
-- Open `Local Security Policy`
-- Go to `Security Settings` -> `Local Policies` -> `User Rights Assignments` -> `Create symbolic links`
-- Click `Add User or Group`, type `NETWORK SERVICE`, click `OK`
-- Restart the service
--->
