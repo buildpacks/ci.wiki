@@ -11,15 +11,22 @@
 ### Prerequisites
 
 - [chocolatey](https://chocolatey.org/install)
-- Make
-    - `choco install make`
 
 ### Docker
 
 - Install
-    - `choco install docker-desktop --version=2.0.0.3`
+    - On Windows 2016, `choco install docker-desktop --version=2.0.0.3`
+    - On Windows 2019, `choco install docker-desktop`
+- Enable Hyper-V:
+    - `Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart`\
+        _NOTE: This will restart the machine._
 - Enable C: drive sharing for volume mounting:
     - `Docker Desktop` -> Right click **Settings** -> **Shared Drives** -> Check **C** (enter password if required and apply)
+
+### Other dependencies
+
+- Make
+    - `choco install make`
 
 ### GitHub Runner
 
