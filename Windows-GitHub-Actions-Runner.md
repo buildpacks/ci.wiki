@@ -37,7 +37,7 @@
 - Install via `PowerShell` running as Administrator:
     ```powershell
     # set repo
-    Set-Variable -Name REPO -Value {{REPLACE-WITH-REPO}}
+    Set-Variable -Name REPO -Value {{REPLACE-WITH-REPO-NAME}}
     
     # create and go to runner directory
     mkdir \actions-runners\$REPO; cd \actions-runners\$REPO
