@@ -66,3 +66,18 @@
        - Set Y when asked to run as Service
            - When asked what user to run the service as, open another terminal and type `whoami`, that's the value you want to use
        - Leave other options as their default
+    - Add appropriate [labels](#labels)
+
+### Labels
+
+These labels should be added to runners that then may be refered to by the GitHub workflows:
+
+- `wcow` - Docker configured with Windows Containers on Windows
+
+Example usage:
+
+```yaml
+jobs:
+  test:
+    runs-on: [self-hosted, windows, wcow]
+```
