@@ -22,6 +22,7 @@
 - Enable C: drive sharing for volume mounting:
     - On Windows 2016, `Docker Desktop` -> Right click **Settings** -> **Shared Drives** -> Check **C**
     - On Windows 2019, `Docker Desktop` -> Right click **Settings** -> **Resources** -> **File Sharing** -> Check **C**
+      - For WCOW, this isn't an option
 
 ### Other dependencies
 
