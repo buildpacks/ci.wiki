@@ -81,3 +81,22 @@ jobs:
   test:
     runs-on: [self-hosted, windows, wcow]
 ```
+
+### WCOW
+
+In addition to the steps described above, we'll need to configure the docker daemon for local registries:
+
+```
+$hostIP=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[0].IPAddress
+
+echo "
+$hostIP host.docker.internal" | Add-Content c:\windows\system32\drivers\etc\hosts -Encoding Ascii
+
+Stop-Service docker
+
+$dockerConfig = @{}
+$dockerConfig."insecure-registries" = @("10.0.0.0/8")
+ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
+
+Start-Service docker
+```
