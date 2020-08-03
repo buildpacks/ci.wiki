@@ -87,7 +87,7 @@ jobs:
 In addition to the steps described above, we'll need to configure the docker daemon for local registries:
 
 ```
-$hostIP=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[0].IPAddress
+$hostIP=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
 
 echo "
 $hostIP host.docker.internal" | Add-Content c:\windows\system32\drivers\etc\hosts -Encoding Ascii
