@@ -100,3 +100,14 @@ ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\co
 
 Start-Service docker
 ```
+
+
+## Maintenance
+
+#### Restarting Services
+
+```powershell
+Restart-Service "docker"
+
+Restart-Service "actions.runner*"
+```
