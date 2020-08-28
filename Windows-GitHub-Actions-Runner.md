@@ -86,28 +86,22 @@ jobs:
 
 In addition to the steps described above, we'll need to configure the docker daemon for local registries:
 
-```
-$hostIP=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
+1. Get the runner's internal IP address (it should start with `10.`):
+   ```
+   (Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
+   ```
 
-echo "
-$hostIP host.docker.internal" | Add-Content c:\windows\system32\drivers\etc\hosts -Encoding Ascii
+1. Update `c:\windows\system32\drivers\etc\hosts` (if using Notepad, open Notepad as Admin first):
+   1. Copy the entries for `host.docker.internal` and `gateway.docker.internal` and change the IP addresses to that of step #1
+   1. Comment out the old entries for `host.docker.internal` and `gateway.docker.internal`
 
-Stop-Service docker
-
-$dockerConfig = @{}
-$dockerConfig."insecure-registries" = @("10.0.0.0/8")
-ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
-
-Start-Service docker
-```
-
+1. In Docker settings, add `10.0.0.0/8` to the `insecure-registries` list (Docker should restart after applying).
 
 ## Maintenance
 
-#### Restarting Services
+If tests begin to fail for Docker-related issues, try the following:
 
-```powershell
-Restart-Service "docker"
-
-Restart-Service "actions.runner*"
-```
+ - Restart Docker (use taskbar icon, not command line)
+ - Double check that `c:\windows\system32\drivers\etc\hosts` entries for `host.docker.internal` and `gateway.docker.internal` are correct (a Docker update or restart may overwrite changes)
+ - Restart runner service: `Restart-Service "actions.runner*`
+ - Restart runner machine
