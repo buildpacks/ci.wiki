@@ -95,7 +95,7 @@ In addition to the steps described above, we'll need to configure the docker dae
    1. Copy the entries for `host.docker.internal` and `gateway.docker.internal` and change the IP addresses to that of step #1
    1. Comment out the old entries for `host.docker.internal` and `gateway.docker.internal`
 
-1. In Docker settings, add `10.0.0.0/8` to the `insecure-registries` list (Docker should restart after applying).
+1. In Docker settings, add `"10.0.0.0/8"` to the `insecure-registries` list (Docker should restart after applying).
 
 ## Maintenance
 
