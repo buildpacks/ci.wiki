@@ -1,5 +1,3 @@
-> WIP: This document is work-in-progress
-
 ## Host information:
 
 - **Provider**: [packet.net](http://packet.net)
