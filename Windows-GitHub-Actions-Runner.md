@@ -12,6 +12,9 @@ In a new **Administrator Powershell** terminal:
 # Install chocolately (https://chocolatey.org/install)
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
 
+# Install dependencies; Note: for Windows 2016, use `choco install docker-desktop --version=2.0.0.3`
+choco install docker-desktop git make cygwin golang -y
+
 # Exit and start a new terminal to load chocolately
 Exit
 ```
@@ -26,9 +29,6 @@ Set-Variable -Name REPO -Value pack
 mkdir \actions-runners\$REPO; cd \actions-runners\$REPO
 curl.exe -Lo actions-runner-win-x64-2.168.0.zip https://github.com/actions/runner/releases/download/v2.168.0/actions-runner-win-x64-2.168.0.zip
 Expand-Archive actions-runner-win-x64-2.168.0.zip
-
-# Install dependencies; Note: for Windows 2016, use `choco install docker-desktop --version=2.0.0.3`
-choco install docker-desktop git make cygwin golang -y
 
 # Disable automatic CRLF
 git config --global core.autocrlf false
