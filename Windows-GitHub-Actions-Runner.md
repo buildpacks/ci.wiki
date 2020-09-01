@@ -49,15 +49,15 @@ In an **Administrator Powershell** terminal:
 # Get the runner's internal IP address (it should start with `10.`)
 $IPAddress=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
 
-" #Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
+"#Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
 ${IPAddress} host.docker.internal
 ${IPAddress} gateway.docker.internal
 " | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Encoding utf8
 ```
 
-<TODO: consider image>
-
 1. In Docker settings, add `"10.0.0.0/8"` to the `insecure-registries` list (Docker should restart after applying).
+
+![wcow-insecure-registries](./images/wcow-insecure-registries.png)
 
 1. Enable C: drive sharing for volume mounting:
     - On Windows 2016, `Docker Desktop` -> Right click **Settings** -> **Shared Drives** -> Check **C**
