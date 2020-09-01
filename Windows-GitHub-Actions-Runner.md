@@ -25,7 +25,7 @@ In a new **Administrator Powershell** terminal:
 Set-Variable -Name REPO -Value pack
 mkdir \actions-runners\$REPO; cd \actions-runners\$REPO
 curl.exe -Lo actions-runner-win-x64-2.168.0.zip https://github.com/actions/runner/releases/download/v2.168.0/actions-runner-win-x64-2.168.0.zip
-Expand-Archive $PWD/actions-runner-win-x64-2.168.0.zip
+Expand-Archive actions-runner-win-x64-2.168.0.zip
 
 # Install dependencies; Note: for Windows 2016, use `choco install docker-desktop --version=2.0.0.3`
 choco install docker-desktop git make cygwin golang -y
