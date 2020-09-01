@@ -57,7 +57,7 @@ ${IPAddress} gateway.docker.internal
 
 1. In Docker settings, add `"10.0.0.0/8"` to the `insecure-registries` list (Docker should restart after applying).
 
-![wcow-insecure-registries](./images/wcow-insecure-registries.png)
+   ![wcow-insecure-registries](./images/wcow-insecure-registries.png)
 
 1. Enable C: drive sharing for volume mounting:
     - On Windows 2016, `Docker Desktop` -> Right click **Settings** -> **Shared Drives** -> Check **C**
