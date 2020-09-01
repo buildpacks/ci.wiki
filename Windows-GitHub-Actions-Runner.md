@@ -50,14 +50,17 @@ Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
 
 In an **Administrator Powershell** terminal:
 ```powershell
-# Get the runner's internal IP address (it should start with `10.`)
+# Get the runner's IP address (it should start with `10.`)
 $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
 
 # Rewrite ..\etc\hosts
-"# Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
-${IPAddress} host.docker.internal
-${IPAddress} gateway.docker.internal
-" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Encoding utf8
+if (!(Resolve-DnsName host.docker.internal -ErrorAction Continue)) {
+  echo "${IPAddress} host.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
+}
+
+if (!(Resolve-DnsName gateway.docker.internal -ErrorAction Continue)) {
+  echo "${IPAddress} gateway.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
+}
 ```
 
 1. In Docker settings, add `"10.0.0.0/8"` to the `insecure-registries` list (Docker should restart after applying).
