@@ -7,15 +7,21 @@
 
 ## Installation
 
-### Prerequisites
+In a new Administrator Powershell terminal:
+```powershell
+# Install chocolately (https://chocolatey.org/install)
+Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
 
-- [chocolatey](https://chocolatey.org/install)
+# Exit and start a new terminal to load chocolately
+Exit
+```
 
-### Docker
-
+In a new Administrator Powershell terminal:
 ```powershell
 # Install dependencies
-choco install git make cygwin golang -y
+choco docker-desktop install git make cygwin golang -y
+
+# Note: for Windows 2016, use `choco install docker-desktop --version=2.0.0.3`
 
 # Disable automatic CRLF
 git config --global core.autocrlf false
@@ -90,7 +96,7 @@ Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
 
 ### Labels
 
-These labels should be added to runners that then may be refered to by the GitHub workflows:
+These labels should be added to runners that then may be refrered to by the GitHub workflows:
 
 - `wcow` - Docker configured with Windows Containers on Windows
 
