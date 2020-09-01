@@ -15,7 +15,7 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 # Install dependencies; Note: for Windows 2016, use `choco install docker-desktop --version=2.0.0.3`
 choco install docker-desktop git make cygwin golang -y
 
-# Exit and start a new terminal to load chocolately
+# Exit and start a new terminal to reload `$env:PATH`
 Exit
 ```
 
