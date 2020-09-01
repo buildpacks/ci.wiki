@@ -49,7 +49,7 @@ In an **Administrator Powershell** terminal:
 # Get the runner's internal IP address (it should start with `10.`)
 $IPAddress=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
 
-"#Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
+"# Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
 ${IPAddress} host.docker.internal
 ${IPAddress} gateway.docker.internal
 " | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Encoding utf8
