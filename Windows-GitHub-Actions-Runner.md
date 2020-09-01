@@ -13,6 +13,26 @@
 
 ### Docker
 
+```powershell
+# Install dependencies
+choco install git make cygwin golang -y
+
+# Disable automatic CRLF
+git config --global core.autocrlf false
+
+# Add cygwin binaries path
+[Environment]::SetEnvironmentVariable("PATH", "$ENV:PATH;C:\tools\cygwin\bin", "USER")
+
+# Set up Github Actions Runner Process
+Set-Variable -Name REPO -Value pack
+mkdir \actions-runners\$REPO; cd \actions-runners\$REPO
+curl.exe -Lo actions-runner-win-x64-2.168.0.zip https://github.com/actions/runner/releases/download/v2.168.0/actions-runner-win-x64-2.168.0.zip
+Expand-Archive $PWD/actions-runner-win-x64-2.168.0.zip
+
+# Install Hyper-V for Docker
+Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
+```
+
 - Install
     - On Windows 2016, `choco install docker-desktop --version=2.0.0.3`
     - On Windows 2019, `choco install docker-desktop`
