@@ -7,7 +7,9 @@
 
 ## Installation
 
-In a new Administrator Powershell terminal:
+- **Package Manager**: [chocolatey](https://chocolatey.org/install)
+
+In a new **Administrator Powershell** terminal:
 ```powershell
 # Install chocolately (https://chocolatey.org/install)
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
@@ -16,12 +18,19 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 Exit
 ```
 
-In a new Administrator Powershell terminal:
+In a new **Administrator Powershell** terminal:
 ```powershell
-# Install dependencies
-choco docker-desktop install git make cygwin golang -y
+# Set up Github Actions Runner Process
+## IMPORTANT:
+## Each runner is specific to only one git repository. To reuse the same VM, you must run a service per repo.
+## Convention is to install each runner in a directory named after the repo. eg. `\actions-runners\pack\`
+Set-Variable -Name REPO -Value pack
+mkdir \actions-runners\$REPO; cd \actions-runners\$REPO
+curl.exe -Lo actions-runner-win-x64-2.168.0.zip https://github.com/actions/runner/releases/download/v2.168.0/actions-runner-win-x64-2.168.0.zip
+Expand-Archive $PWD/actions-runner-win-x64-2.168.0.zip
 
-# Note: for Windows 2016, use `choco install docker-desktop --version=2.0.0.3`
+# Install dependencies; Note: for Windows 2016, use `choco install docker-desktop --version=2.0.0.3`
+choco docker-desktop install git make cygwin golang -y
 
 # Disable automatic CRLF
 git config --global core.autocrlf false
@@ -29,61 +38,34 @@ git config --global core.autocrlf false
 # Add cygwin binaries path
 [Environment]::SetEnvironmentVariable("PATH", "$ENV:PATH;C:\tools\cygwin\bin", "USER")
 
-# Set up Github Actions Runner Process
-Set-Variable -Name REPO -Value pack
-mkdir \actions-runners\$REPO; cd \actions-runners\$REPO
-curl.exe -Lo actions-runner-win-x64-2.168.0.zip https://github.com/actions/runner/releases/download/v2.168.0/actions-runner-win-x64-2.168.0.zip
-Expand-Archive $PWD/actions-runner-win-x64-2.168.0.zip
-
-# Install Hyper-V for Docker
+# Install Hyper-V for Docker; NOTE: This will restart the machine.
 Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
 ```
 
-- Install
-    - On Windows 2016, `choco install docker-desktop --version=2.0.0.3`
-    - On Windows 2019, `choco install docker-desktop`
-- Enable Hyper-V:
-    - `Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart`\
-        _NOTE: This will restart the machine._
-- Enable C: drive sharing for volume mounting:
+### For WCOW only
+
+In an **Administrator Powershell** terminal:
+```powershell
+# Get the runner's internal IP address (it should start with `10.`)
+$IPAddress=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
+
+" #Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
+${IPAddress} host.docker.internal
+${IPAddress} gateway.docker.internal
+" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Encoding utf8
+```
+
+<TODO: consider image>
+
+1. In Docker settings, add `"10.0.0.0/8"` to the `insecure-registries` list (Docker should restart after applying).
+
+1. Enable C: drive sharing for volume mounting:
     - On Windows 2016, `Docker Desktop` -> Right click **Settings** -> **Shared Drives** -> Check **C**
     - On Windows 2019, `Docker Desktop` -> Right click **Settings** -> **Resources** -> **File Sharing** -> Check **C**
       - For WCOW, this isn't an option
 
-### Other dependencies
-
-- Git
-    - Install: `choco install git`
-    - Disable automatic CRLF: `git config --global core.autocrlf false`
-- Make
-    - Install: `choco install make`
-- Cygwin
-    - Install: `choco install cygwin`
-    - Add to path: `[Environment]::SetEnvironmentVariable("PATH", "$ENV:PATH;C:\tools\cygwin\bin", "USER")`
-
 ### GitHub Runner
 
-> IMPORTANT:
-> Each runner is specific to only one git repository. To reuse the same VM, you must run a service per repo. Convention is to install each runner in a directory named after the repo. eg. `\actions-runners\pack\`
-
-
-- Install via `PowerShell` running as Administrator:
-    ```powershell
-    # set repo
-    Set-Variable -Name REPO -Value {{REPLACE-WITH-REPO-NAME}}
-    
-    # create and go to runner directory
-    mkdir \actions-runners\$REPO; cd \actions-runners\$REPO
-
-    # enable newer TLS protocols
-    [Net.ServicePointManager]::SecurityProtocol = "tls12, tls11, tls"
-
-    # download installer
-    Invoke-WebRequest -Uri https://github.com/actions/runner/releases/download/v2.168.0/actions-runner-win-x64-2.168.0.zip -OutFile actions-runner-win-x64-2.168.0.zip
-
-    # extract installer
-    Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory("$PWD/actions-runner-win-x64-2.168.0.zip", "$PWD")
-    ```
 - Configure:
     - In a browser, go to `https://github.com/buildpacks/{{REPO}}/settings/actions`
     - Click **Add Runner**
@@ -107,21 +89,6 @@ jobs:
   test:
     runs-on: [self-hosted, windows, wcow]
 ```
-
-### WCOW
-
-In addition to the steps described above, we'll need to configure the docker daemon for local registries:
-
-1. Get the runner's internal IP address (it should start with `10.`):
-   ```
-   (Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
-   ```
-
-1. Update `c:\windows\system32\drivers\etc\hosts` (if using Notepad, open Notepad as Admin first):
-   1. Copy the entries for `host.docker.internal` and `gateway.docker.internal` and change the IP addresses to that of step #1
-   1. Comment out the old entries for `host.docker.internal` and `gateway.docker.internal`
-
-1. In Docker settings, add `"10.0.0.0/8"` to the `insecure-registries` list (Docker should restart after applying).
 
 ## Maintenance
 
