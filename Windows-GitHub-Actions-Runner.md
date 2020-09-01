@@ -51,7 +51,7 @@ Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
 In an **Administrator Powershell** terminal:
 ```powershell
 # Get the runner's internal IP address (it should start with `10.`)
-$IPAddress=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
+$IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
 
 # Rewrite ..\etc\hosts
 "# Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
