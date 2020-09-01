@@ -53,6 +53,7 @@ In an **Administrator Powershell** terminal:
 # Get the runner's internal IP address (it should start with `10.`)
 $IPAddress=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
 
+# Rewrite ..\etc\hosts
 "# Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
 ${IPAddress} host.docker.internal
 ${IPAddress} gateway.docker.internal
