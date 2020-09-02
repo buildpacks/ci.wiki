@@ -13,7 +13,7 @@ In a new **Administrator Powershell** terminal:
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
 
 # Install dependencies; Note: for Windows 2016, use `choco install docker-desktop --version=2.0.0.3`
-choco install docker-desktop git make cygwin golang -y
+choco install docker-desktop git make cygwin -y
 
 # Exit and start a new terminal to reload `$env:PATH`
 Exit
@@ -50,17 +50,14 @@ Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
 
 In an **Administrator Powershell** terminal:
 ```powershell
-# Get the runner's IP address (it should start with `10.`)
-$IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
+# Get the runner's internal IP address (it should start with `10.`)
+$IPAddress=(Get-NetIPAddress -InterfaceAlias bond0 -AddressFamily IPv4)[1].IPAddress
 
-# Rewrite ..\etc\hosts
-if (!(Resolve-DnsName host.docker.internal -ErrorAction Continue)) {
-  echo "${IPAddress} host.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
-}
+"# Modified by CNB: https://github.com/buildpacks/ci/wiki/Windows-GitHub-Actions-Runner#for-wcow-only
 
-if (!(Resolve-DnsName gateway.docker.internal -ErrorAction Continue)) {
-  echo "${IPAddress} gateway.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
-}
+${IPAddress} host.docker.internal
+${IPAddress} gateway.docker.internal
+" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Encoding utf8
 ```
 
 1. In Docker settings, add `"10.0.0.0/8"` to the `insecure-registries` list (Docker should restart after applying).
