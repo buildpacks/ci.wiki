@@ -1,7 +1,7 @@
 ## Host information:
 
-- **Provider**: [packet.net](http://packet.net)
-- **Access**: See `cncf-gh-runner-windows` note in [LastPass](http://lastpass.com/)
+- **Provider**: [equinix metal](https://metal.equinix.com/)
+- **Access**: see https://github.com/buildpacks/ci/tree/main/gh-runners/windows
 
 ## Installation
 
